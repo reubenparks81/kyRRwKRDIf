@@ -1,0 +1,22 @@
+```python
+import random
+
+def generate_random_list(length):
+    return [random.randint(1, 100) for _ in range(length)]
+
+def find_max_sum_subarray(arr):
+    max_sum = float('-inf')
+    current_sum = 0
+
+    for num in arr:
+        current_sum = max(num, current_sum + num)
+        max_sum = max(max_sum, current_sum)
+
+    return max_sum
+
+random_list = generate_random_list(10)
+max_sum = find_max_sum_subarray(random_list)
+
+print(random_list)
+print(max_sum)
+```
